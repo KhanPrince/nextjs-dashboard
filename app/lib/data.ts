@@ -157,7 +157,8 @@ export async function fetchInvoiceById(id: string) {
     return invoice[0];
   } catch (error) {
     console.error("Database Error:", error);
-    throw new Error("Failed to fetch invoice.");
+    // throw new Error would skip the notFound() and render closest error.tsx
+    // throw new Error("Failed to fetch invoice.");
   }
 }
 
