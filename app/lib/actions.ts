@@ -69,12 +69,8 @@ export async function createInvoice(
   if (!validatedFields.success) {
     return {
       errors: validatedFields.error.flatten().fieldErrors,
-      message: "Missing Fields. Failed to Create Invoice.",
-      inputs: {
-        customerId: rawInputs.customerId,
-        amount: rawInputs.amount,
-        status: rawInputs.status,
-      },
+      message: "Missing Required Fields.",
+      inputs: rawInputs,
     };
   }
 
