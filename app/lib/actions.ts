@@ -20,7 +20,6 @@ export async function authenticate(
   prevState: LoginFormState,
   formData: FormData,
 ): Promise<LoginFormState> {
-  console.log("prevState from authenticate: ", prevState);
   const rawInputs = {
     email: formData.get("email") as string,
     password: formData.get("password") as string,
@@ -57,20 +56,25 @@ const CreateInvoice = InvoiceFormSchema.omit({ id: true, date: true });
 export async function createInvoice(
   prevState: InvoiceFormState,
   formData: FormData,
-) {
-  console.log("from createInvoice prevState: ", prevState);
+): Promise<InvoiceFormState> {
+  const rawInputs = {
+    customerId: formData.get("customerId")?.toString(),
+    amount: formData.get("amount")?.toString(),
+    status: formData.get("status")?.toString(),
+  };
   // Validate form using Zod
-  const validatedFields = CreateInvoice.safeParse({
-    customerId: formData.get("customerId"),
-    amount: formData.get("amount"),
-    status: formData.get("status"),
-  });
+  const validatedFields = CreateInvoice.safeParse(rawInputs);
 
   // If form validation fails, return errors early. Otherwise, continue.
   if (!validatedFields.success) {
     return {
       errors: validatedFields.error.flatten().fieldErrors,
       message: "Missing Fields. Failed to Create Invoice.",
+      inputs: {
+        customerId: rawInputs.customerId,
+        amount: rawInputs.amount,
+        status: rawInputs.status,
+      },
     };
   }
 
@@ -103,7 +107,6 @@ export async function updateInvoice(
   prevState: InvoiceFormState,
   formData: FormData,
 ) {
-  console.log("from updateInvoice prevState: ", prevState);
   const validatedUpdateFields = UpdateInvoice.safeParse({
     customerId: formData.get("customerId"),
     amount: formData.get("amount"),
@@ -126,7 +129,6 @@ export async function updateInvoice(
   WHERE id = ${id}
   `;
   } catch (err) {
-    console.log(err);
     return {
       message: "Database error: Failed to update Invoice",
     };

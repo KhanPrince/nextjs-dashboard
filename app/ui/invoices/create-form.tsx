@@ -13,7 +13,11 @@ import { createInvoice } from "@/app/lib/actions";
 import { useActionState } from "react";
 
 export default function Form({ customers }: { customers: CustomerField[] }) {
-  const initialState: InvoiceFormState = { message: null, errors: {} };
+  const initialState: InvoiceFormState = {
+    message: null,
+    errors: {},
+    inputs: {},
+  };
   const [state, formAction] = useActionState(createInvoice, initialState);
 
   return (
@@ -65,6 +69,7 @@ export default function Form({ customers }: { customers: CustomerField[] }) {
                 name="amount"
                 type="number"
                 step="0.1"
+                defaultValue={state.inputs?.amount}
                 placeholder="Enter USD amount"
                 className="peer block w-full rounded-md border border-gray-200 py-2 pl-10 text-sm outline-2 placeholder:text-gray-500"
                 aria-describedby="Amount-error"
